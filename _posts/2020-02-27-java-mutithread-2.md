@@ -17,7 +17,8 @@ toc: true
 ## 线程的创建方式
 线程的创建需要有系统的支持，所以在代码中，创建代码的方式本质上就几种，以及在其上做的一些封装。
 * 使用Thread类创建线程。`Thread#start()`是native方法，调用这个方法后，进程会创建一个新线程，并且在新的线程里面执行`Thread#run()`方法。
-  ```Java
+
+```Java
   /**
    * If this thread was constructed using a separate
    * {@code Runnable} run object, then that
@@ -36,10 +37,11 @@ toc: true
           target.run();
       }
   }
-  ```
-所以,使用Thread类创建线程又有两种方式，1.创建一个Runnable对象作为target。2.创建一个Thread的子类，重写run()方法。
+```
+  所以,使用Thread类创建线程又有两种方式，1.创建一个Runnable对象作为target。2.创建一个Thread的子类，重写run()方法。
 * 使用线程池创建和管理多线程。频繁的创建和切换线程，对于JVM会造成很大的负担。使用线程池即使可以降低这种负担。线程池本质上也是使用Thread，但是线程池提供了线程的复用方法。当一个线程结束后，根据之前线程池的设定，不会马上回收，而是等待一段时间，一段时间内如果用多线程任务的话，复用这个线程。线程池的基本构造方法如下
-  ```Java
+
+```Java
   /**
      * Creates a new {@code ThreadPoolExecutor} with the given initial
      * parameters.
@@ -88,5 +90,5 @@ toc: true
         this.threadFactory = threadFactory;
         this.handler = handler;
     }  
-  ```
+```
 * 以Android中的其他方式创建线程，如AsycTask，IntentService等，这些本质上都是对Thread的封装，在这里就不做详细介绍
