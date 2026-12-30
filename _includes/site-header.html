@@ -1,0 +1,56 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      {%- if site.avatar -%}
+        <img class="brand-avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author.name | default: site.title }}" width="30" height="30">
+      {%- endif -%}
+      <span class="brand-name">{{ site.title }}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      {%- for nav in site.data.navigation -%}
+        {%- assign is_active = false -%}
+        {%- if nav.url == '/' -%}
+          {%- if page.url == '/' or page.url contains '/page' -%}
+            {%- assign is_active = true -%}
+          {%- endif -%}
+        {%- elsif page.url == nav.url -%}
+          {%- assign is_active = true -%}
+        {%- endif -%}
+        <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ nav.url | relative_url }}">{{ nav.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="search-trigger" id="search-trigger" aria-label="搜索文章">
+        {% include icon.html name="search" %}
+        <span class="search-trigger-text">搜索</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题">
+        <span class="icon-sun">{% include icon.html name="sun" %}</span>
+        <span class="icon-moon">{% include icon.html name="moon" %}</span>
+      </button>
+
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="icon-menu">{% include icon.html name="menu" %}</span>
+        <span class="icon-close">{% include icon.html name="close" %}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+    {%- for nav in site.data.navigation -%}
+      {%- assign is_active = false -%}
+      {%- if nav.url == '/' -%}
+        {%- if page.url == '/' or page.url contains '/page' -%}
+          {%- assign is_active = true -%}
+        {%- endif -%}
+      {%- elsif page.url == nav.url -%}
+        {%- assign is_active = true -%}
+      {%- endif -%}
+      <a class="mobile-nav-link{% if is_active %} is-active{% endif %}" href="{{ nav.url | relative_url }}">{{ nav.title | escape }}</a>
+    {%- endfor -%}
+  </nav>
+</header>

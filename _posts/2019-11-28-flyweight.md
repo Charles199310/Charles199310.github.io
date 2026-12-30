@@ -6,14 +6,12 @@ last_modified_at: 2025-01-01 15:40 +0800
 tags: [设计模式, 享元模式]
 toc:  true
 ---
-# Flyweight 享元模式
-
 [设计原则学习笔记](https://www.jianshu.com/p/f7f79adad32b)  
 [设计模式学习笔记](https://www.jianshu.com/p/08bf9381697c)  
 ## 作用
 提供可复用的对象。
 ## 类图
-![享元模式](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/flyweight_01.PNG?raw=true)  
+![享元模式](/assets/images/flyweight_01.PNG)  
 享元模式一般包含一个工厂，工厂中含有一个享元的集合。当通过享元工厂获取享元时，享元工厂先去集合中去查看是否有可以复用的对象，如果有则复用，如果没有则创建。
 ## Java实现
 ```Java

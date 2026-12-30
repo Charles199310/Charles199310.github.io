@@ -1,52 +1,40 @@
 // Pagination
-//
-// Super lightweight (HTML-wise) blog pagination. `span`s are provide for when
-// there are no more previous or next posts to show.
 
 .pagination {
-  margin: 0 -1.5rem;
-  color: var(--gray-500);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
-// Pagination items can be `span`s or `a`s
-.pagination-item {
-  display: block;
-  padding: var(--spacer);
-  text-decoration: none;
-  border: solid var(--border-color);
-  border-width: 1px 0;
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 
-  &:first-child {
-    margin-bottom: -1px;
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  &.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
   }
 }
 
-// Only provide a hover state for linked pagination items
-a.pagination-item:hover {
-  background-color: var(--border-color);
-}
-
-@media (min-width: $sm-width) {
-  .pagination {
-    margin: var(--spacer-3) 0;
-    height: calc(var(--body-font-size) * var(--body-line-height) + var(--spacer) * 2);
-  }
-
-  .pagination-item {
-    float: left;
-    width: 50%;
-    border-width: 1px;
-
-    &:first-child {
-      margin-bottom: 0;
-      border-top-left-radius: var(--border-radius);
-      border-bottom-left-radius: var(--border-radius);
-    }
-    &:last-child {
-      margin-left: -1px;
-      border-top-right-radius: var(--border-radius);
-      border-bottom-right-radius: var(--border-radius);
-    }
-  }
+.pagination-info {
+  font-size: 0.85rem;
+  color: var(--text-subtle);
 }

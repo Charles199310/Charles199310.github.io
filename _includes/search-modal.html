@@ -1,0 +1,12 @@
+<div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文章">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      {% include icon.html name="search" %}
+      <input type="search" id="search-input" class="search-input" placeholder="搜索文章标题、标签或正文关键词..." autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" id="search-close" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">输入关键词开始搜索，支持 <kbd>↑</kbd> <kbd>↓</kbd> 选择，<kbd>Enter</kbd> 打开</div>
+    </div>
+  </div>
+</div>

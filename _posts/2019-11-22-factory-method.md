@@ -6,8 +6,6 @@ last_modified_at: 2025-01-01 15:08 +0800
 tags: [设计模式, 工厂方法模式]
 toc:  true
 ---
-# Factory Method 工厂方法模式
-
 [设计原则学习笔记](https://www.jianshu.com/p/f7f79adad32b)  
 [设计模式学习笔记](https://www.jianshu.com/p/08bf9381697c)  
 ## 作用
@@ -15,7 +13,7 @@ toc:  true
 
 比如：有n个A的子类A1,A2……和m个B的子类B1,B2……每个A类都会依赖每一个B的子类，这是。这时，所有A类和所有B类的依赖关系一个有m*n条线，扩展一个A类的代价是要添加m个B类，扩展一个B类要修改n个A类。如果所有A类都通过同一个1个工厂类那么，依赖关系为m+n条线，扩展一个A类的代价是添加1个工厂，扩展一个B类是修改一个工厂（简单工厂）。
 ## 类图
-![工厂方法模式类图](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/factory_method_01.PNG?raw=true)  
+![工厂方法模式类图](/assets/images/factory_method_01.PNG)  
 如图客户端通过持有工厂类的实现，避免了直接持有具体的产品。根据工厂类的策略，间接的生成不同的产品类。
 ## Java实现
 ```JAVA

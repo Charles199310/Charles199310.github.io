@@ -6,8 +6,6 @@ last_modified_at: 2025-01-01 15:01 +0800
 tags: [设计模式, 抽象工厂模式]
 toc:  true
 ---
-# Abstract Factory 抽象工厂模式
-
 [设计原则学习笔记](https://www.jianshu.com/p/f7f79adad32b)  
 [设计模式学习笔记](https://www.jianshu.com/p/08bf9381697c)  
 ## 作用
@@ -17,7 +15,7 @@ toc:  true
 对于作用1：假如我们有很多上衣和裤子（裙子），白衣服可以搭配白裤子，红衣服不能搭配绿裤子等有很多关联规则，这时候我们可以把这些关联规则放在抽象工厂中来做。抽象工厂模式不仅为产品扩展提供了方便，还给关联关系的扩展提供了方便。
 
 ## 类图
-![抽象工厂模式类图](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/abstract_factory_01.PNG?raw=true)
+![抽象工厂模式类图](/assets/images/abstract_factory_01.PNG)
 
 ## Java实现
 ```JAVA

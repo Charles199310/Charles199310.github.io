@@ -6,14 +6,12 @@ last_modified_at: 2025-01-01 15:11 +0800
 tags: [设计模式, 单例模式]
 toc:  true
 ---
-# Singleton 单例模式
-
 [设计原则学习笔记](https://www.jianshu.com/p/f7f79adad32b)  
 [设计模式学习笔记](https://www.jianshu.com/p/08bf9381697c)  
 ## 作用
 创建全局唯一的实例，提供给全局任意的地方使用。
 ## 类图
-![Singleton01](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/singleton_01.PNG?raw=true)  
+![Singleton01](/assets/images/singleton_01.PNG)  
 一般单例模式有以下几部分组成：  
 一个静态的私有的只会赋值一次的INSTANCE对象，用来确保全局获取的都是这个Instance对象；  
 一个私有化的构造方法，确保不会有其他途径可以实例化这个类；  

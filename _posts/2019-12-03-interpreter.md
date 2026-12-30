@@ -6,14 +6,12 @@ last_modified_at: 2025-01-01 16:04 +0800
 tags: [设计模式, 解释器模式]
 toc:  true
 ---
-# Interpreter 解释器模式
-
 [设计原则学习笔记](https://www.jianshu.com/p/f7f79adad32b)  
 [设计模式学习笔记](https://www.jianshu.com/p/08bf9381697c)  
 ## 作用
 将表达式转化为操作，并且将其拆成最小的单元
 ## 类图
-![解释器模式类图](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/interpreter_01.PNG?raw=true)
+![解释器模式类图](/assets/images/interpreter_01.PNG)
 ## Java实现
 ``` Java
 // 构建表达式类

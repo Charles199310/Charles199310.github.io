@@ -2,12 +2,10 @@
 layout: post
 title: Android冷启动那些事
 date: 2025-01-02 11:21 +0800
-last_modified_at: 2025-1-2 11:4 +0800
+last_modified_at: 2025-01-02 11:04 +0800
 tags: [性能, 冷启动]
 toc: true
 ---
-# Android冷启动那些事
-
 ## 冷启动流程
 
 当用户点击 Android 桌面图标到应用启动，主要经过以下过程：
@@ -37,10 +35,10 @@ toc: true
         * 测量操作会确定每个视图元素的大小，布局操作会确定它们在屏幕上的位置，绘制操作则会将这些视图元素的图形绘制到屏幕上的缓冲区。最后，系统会将缓冲区的内容显示到屏幕上，用户就可以看到应用的启动界面了。
 
 其中如果进程已经被初始化过的话第二大步会被省略，这种情况又被称为温启动
-![启动流程分类](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/cold-launch-1.png?raw=true)
+![启动流程分类](/assets/images/cold-launch-1.png)
 
 第一阶段主要是系统工作，我们不太好介入。我们需要重点考虑的是第二三阶段
-![Androidl冷启动流程](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/cold-launch-2.png?raw=true)
+![Androidl冷启动流程](/assets/images/cold-launch-2.png)
 
 ## 冷启动优化方法
 

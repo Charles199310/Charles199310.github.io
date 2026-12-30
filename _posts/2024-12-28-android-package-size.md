@@ -2,12 +2,10 @@
 layout: post
 title: Android包大小优化那些事
 date: 2024-12-28 11:21 +0800
-last_modified_at: 2025-1-2 11:4 +0800
+last_modified_at: 2025-01-02 11:04 +0800
 tags: [性能, 包大小]
 toc: true
 ---
-# Android包大小优化那些事
-
 Android包大小是性能的一个重要指标。在我们开发Android应用中，包体及其优化具有重要意义，主要体现在以下几个方面：
 
 1. **应用安装和下载速度**   
@@ -44,7 +42,7 @@ Android包大小是性能的一个重要指标。在我们开发Android应用中
 
 ## 包体构成
 
-![Android包体勾陈](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/package-size-1.png?raw=true)
+![Android包体勾陈](/assets/images/package-size-1.png)
 
 要想优化Android包体积，我们需要先分析Android包体里面有哪些内容：
 

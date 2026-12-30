@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    {%- assign year_from = site.posts[-1].date | date: '%Y' -%}
+    {%- assign year_to = site.time | date: '%Y' -%}
+    {%- if year_from == nil or year_from == year_to -%}
+      {%- assign year_string = year_from -%}
+    {%- else -%}
+      {%- assign year_string = year_from | append: ' - ' | append: year_to -%}
+    {%- endif -%}
+
+    <p class="footer-copy">
+      &copy; {{ year_string }}
+      {%- if site.author -%}
+        <a href="{{ site.author.url }}" target="_blank" rel="noopener noreferrer">{{ site.author.name }}</a>
+      {%- endif -%}
+      <span class="footer-sep">·</span>
+      <span>共 {{ site.posts.size }} 篇文章</span>
+    </p>
+
+    {%- if site.data.social -%}
+    <div class="footer-social">
+      {%- for social in site.data.social -%}
+        {%- if social.modal -%}
+          <button type="button" class="social-link" data-wechat-modal="{{ social.url | relative_url }}" aria-label="{{ social.title }}" title="{{ social.title }}">
+            {% include icon.html name=social.icon %}
+          </button>
+        {%- else -%}
+          <a class="social-link" href="{{ social.url }}" aria-label="{{ social.title }}" title="{{ social.title }}"{% if social.url contains 'http' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            {% include icon.html name=social.icon %}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+  </div>
+</footer>

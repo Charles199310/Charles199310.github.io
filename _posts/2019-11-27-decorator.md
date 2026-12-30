@@ -6,15 +6,13 @@ last_modified_at: 2025-01-01 15:32 +0800
 tags: [设计模式, 装饰模式]
 toc:  true
 ---
-# Decorator 装饰模式
-
 [设计原则学习笔记](https://www.jianshu.com/p/f7f79adad32b)  
 [设计模式学习笔记](https://www.jianshu.com/p/08bf9381697c)  
 ## 作用
 动态的给一系列类添加新的属性以及操作。  
 装饰模式和桥接模式有点像，桥接模式是将一系列类的属性和操作提取出来。两者都是提供了对扩展的开放性。
 ## 类图
-![装饰模式](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/decorator_01.PNG?raw=true)
+![装饰模式](/assets/images/decorator_01.PNG)
 ## Java实现
 ```Java
 // 定义一个接口

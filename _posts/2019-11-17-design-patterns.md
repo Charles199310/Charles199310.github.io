@@ -6,11 +6,9 @@ last_modified_at: 2025-01-01 15:01 +0800
 tags: [设计模式]
 toc:  true
 ---
-# 设计模式
-
 设计模式是前人在面向对面向对象编程的过程中经验，发现好的代码，总结下来，在特定的应用场景下，方便广大程序员复用。同时设计模式也是程序员中沟通的术语，熟练掌握设计模式，有助于我们写出可阅读的代码和阅读别人的代码。  
 设计模式一共被总结出23种，每种设计模式有各自的用途，不同的设计模式又有联系。
-![设计模式关系图](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/disign_patterns_01.png?raw=true)
+![设计模式关系图](/assets/images/disign_patterns_01.png)
 
 设计模式分类如下：
 

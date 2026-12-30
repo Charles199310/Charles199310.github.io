@@ -2,52 +2,138 @@
 layout: default
 ---
 
-<article class="post">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <div class="post-meta">
-    {%- assign date_format = site.date_format | default: "%-d %b %Y" -%}
-    <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: date_format }}</time>
-    {%- if page.last_modified_at -%}
-      <span> ~ </span>
-      {%- assign mdate = page.last_modified_at | date_to_xmlschema -%}
-      <time datetime="{{ mdate }}" itemprop="dateModified">
-        {{ mdate | date: date_format }}
-      </time>
-    {%- endif -%}
-    {%- if page.author -%}
-      <span> • </span>
-      {% for author in page.author %}
-        <span itemprop="author" itemscope itemtype="http://schema.org/Person">
-          {{ author }}
-        </span>
-        {%- if forloop.last == false %}, {% endif -%}
-      {% endfor %}
+{%- assign date_format = site.date_format | default: "%Y-%m-%d" -%}
+{%- assign clean_text = content | strip_html | strip_newlines | replace: ' ', '' -%}
+{%- assign char_count = clean_text | size -%}
+{%- assign read_mins = char_count | divided_by: 600 -%}
+{%- if read_mins < 1 -%}{%- assign read_mins = 1 -%}{%- endif -%}
+
+{%- assign has_toc = false -%}
+{%- if page.toc != false -%}
+  {%- capture toc_html -%}{% include toc.html html=content h_min=2 h_max=3 skipNoIDs=true sanitize=true class="toc-list" %}{%- endcapture -%}
+  {%- assign toc_stripped = toc_html | strip -%}
+  {%- if toc_stripped != "" -%}
+    {%- assign has_toc = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+<div class="container{% if has_toc %} container-post-wide{% else %} container-narrow{% endif %}">
+  <div class="post-shell{% if has_toc %} has-toc{% endif %}">
+    <article class="post-article" itemscope itemtype="http://schema.org/BlogPosting">
+      <header class="post-header">
+        <a class="post-back" href="{{ '/' | relative_url }}">← 返回文章列表</a>
+        <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+
+        <div class="post-meta">
+          <span class="post-meta-item">
+            {% include icon.html name="calendar" %}
+            <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: date_format }}</time>
+          </span>
+
+          {%- if page.last_modified_at -%}
+            {%- assign pub_day = page.date | date: date_format -%}
+            {%- assign mod_day = page.last_modified_at | date: date_format -%}
+            {%- if mod_day != pub_day -%}
+              <span class="meta-dot">·</span>
+              <span class="post-meta-item">
+                更新于 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ mod_day }}</time>
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+
+          <span class="meta-dot">·</span>
+          <span class="post-meta-item">
+            {% include icon.html name="clock" %}
+            约 {{ char_count }} 字 · {{ read_mins }} 分钟
+          </span>
+        </div>
+
+        {% include post-tags.html tags=page.tags %}
+      </header>
+
+      {%- if has_toc -%}
+      <details class="toc-mobile">
+        <summary class="toc-mobile-summary">
+          {% include icon.html name="list" %}
+          <span>文章目录</span>
+        </summary>
+        <nav class="toc-nav toc-mobile-nav">
+          {{ toc_stripped }}
+        </nav>
+      </details>
+      {%- endif -%}
+
+      <div class="post-content prose" itemprop="articleBody">
+        {{ content }}
+      </div>
+
+      {%- if page.tags and page.tags.size > 0 -%}
+      <div class="post-footer-tags">
+        <span class="post-footer-label">标签：</span>
+        {% include post-tags.html tags=page.tags %}
+      </div>
+      {%- endif -%}
+
+      {%- if page.previous or page.next -%}
+      <nav class="post-pager" aria-label="文章上下篇">
+        {%- if page.next -%}
+          <a class="pager-card pager-prev" href="{{ page.next.url | relative_url }}">
+            <span class="pager-label">← 较新一篇</span>
+            <span class="pager-title">{{ page.next.title | escape }}</span>
+          </a>
+        {%- else -%}
+          <div class="pager-card pager-empty"></div>
+        {%- endif -%}
+
+        {%- if page.previous -%}
+          <a class="pager-card pager-next" href="{{ page.previous.url | relative_url }}">
+            <span class="pager-label">较早一篇 →</span>
+            <span class="pager-title">{{ page.previous.title | escape }}</span>
+          </a>
+        {%- else -%}
+          <div class="pager-card pager-empty"></div>
+        {%- endif -%}
+      </nav>
+      {%- endif -%}
+
+      {%- assign primary_tag = page.tags | first -%}
+      {%- if primary_tag and site.tags[primary_tag].size > 1 -%}
+      <aside class="related-posts">
+        <h2 class="related-title">相关文章</h2>
+        <ul class="related-list">
+          {%- assign rel_count = 0 -%}
+          {%- for post in site.tags[primary_tag] -%}
+            {%- if post.url != page.url and rel_count < 4 -%}
+              <li>
+                <a href="{{ post.url | relative_url }}">
+                  <span class="related-post-title">{{ post.title | escape }}</span>
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+                </a>
+              </li>
+              {%- assign rel_count = rel_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </aside>
+      {%- endif -%}
+
+      {%- if jekyll.environment == "production" and site.disqus and page.comments != false -%}
+        {% include disqus.html %}
+      {%- endif -%}
+    </article>
+
+    {%- if has_toc -%}
+    <aside class="post-toc" aria-label="文章目录">
+      <div class="toc-sticky">
+        <div class="toc-header">
+          {% include icon.html name="list" %}
+          <span>目录</span>
+        </div>
+        <nav class="toc-nav" id="toc-nav">
+          {{ toc_stripped }}
+        </nav>
+      </div>
+    </aside>
     {%- endif -%}
   </div>
-
-  {{ content }}
-
-  {% if page.tags %}
-    {% include post-tags.html %}
-  {% endif %}
-
-  {% if jekyll.environment == "production" and site.disqus and page.comments != false %}
-    {% include disqus.html %}
-  {% endif %}
-</article>
-
-{% if site.related_posts != empty %}
-<aside class="related">
-  <h2>Related posts</h2>
-  <ul class="related-posts">
-    {% for post in site.related_posts limit:3 %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          {{ post.title }}
-          <small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time></small>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-</aside>
-{% endif %}
+</div>

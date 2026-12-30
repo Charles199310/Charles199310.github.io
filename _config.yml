@@ -1,11 +1,14 @@
 # Setup
 title: Charles的技术博客
 description: 一个不成熟的Android开发者的一点浅见，如有不妥，烦请不吝赐教。
-url: https://github.com/Charles199310/Charles199310.github.io
+url: https://charles199310.github.io
+baseurl: ""
 avatar: /avatar.jpeg
 paginate: 10
 permalink: pretty
-cover_image: /bg.gif
+timezone: Asia/Shanghai
+lang: zh-CN
+date_format: "%Y-%m-%d"
 
 # Gems
 plugins:
@@ -15,10 +18,26 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+      toc: true
+
+# Markdown & Highlight
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
 # Optimize Jekyll
 exclude:
   - .editorconfig
   - .git
+  - .github
   - .jekyll-cache
   - Gemfile
   - Gemfile.lock
@@ -26,34 +45,24 @@ exclude:
   - README.md
   - scripts/
   - not-pure-poole.gemspec
+  - vendor/
 
-# Optimize Jekyl SEO Tag
-twitter:
-  username: 
-  card: summary
-logo: logo.png
+# Optimize Jekyll SEO Tag
 social:
-  name: Songzi Vong
+  name: Charles
   links:
-    - https://twitter.com/
     - https://github.com/Charles199310
-google_site_verification: xxxxx
-lang: en
 
 sass:
   sass_dir: _sass
   style: :compressed
 
 # Options
-
-# Replace this value and uncomment to enable Google Analytics tracking
 # google_analytics: UA-000000-0
-
-# Replace this value and uncomment to enable Disqus
 # disqus: xxxxxx
 
 # Specify the author for blog posts
 author:
   name: Charles
-  url: https://github.com/Charles199310/
+  url: https://github.com/Charles199310
   email: sunchenhao1993@163.com

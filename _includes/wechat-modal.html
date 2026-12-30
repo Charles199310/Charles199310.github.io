@@ -1,0 +1,28 @@
+<div class="modal-backdrop" id="wechat-modal" hidden role="dialog" aria-modal="true" aria-label="微信二维码">
+  <div class="wechat-dialog">
+    <div class="wechat-dialog-header">
+      <span>微信交流</span>
+      <button type="button" class="icon-btn" id="wechat-close" aria-label="关闭">
+        {% include icon.html name="close" %}
+      </button>
+    </div>
+    <div class="wechat-dialog-body">
+      <img id="wechat-qr-img" src="" alt="微信二维码" loading="lazy">
+      <p>微信扫码添加好友，欢迎技术交流</p>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">
+    {% include icon.html name="close" %}
+  </button>
+  <figure class="lightbox-figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
+
+<button type="button" class="back-to-top-fab" id="back-to-top" aria-label="返回顶部" title="返回顶部">
+  {% include icon.html name="arrow-up" %}
+</button>

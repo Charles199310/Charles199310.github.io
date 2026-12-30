@@ -2,12 +2,10 @@
 layout: post
 title: 编写自定义Android Gradle Plugin
 date: 2019-12-25 23:14 +0800
-last_modified_at: 2025-1-1 11:44 +0800
-tags: [Gradle Plugin, 其它]
+last_modified_at: 2025-01-01 11:44 +0800
+tags: [Gradle Plugin, 其他]
 toc: true
 ---
-# 编写自定义Android Gradle Plugin 
- 
 ## 什么是Gradle
 Gradle是我们在Android工程中的 __自动构建工具__ 。__自动化构建__ 就是将我们的代码打包成jar、aar、apk的过程。  
 我们知道，我们编写的Java、xml并不能直接运行在ART、Dalvik或者JVM上。需要将其编译为dex或jar、class，如可可能的话还要直接运行。Gradle将这些操作打包成一个命令。
@@ -66,8 +64,8 @@ Gradle插件有三种编写，并应用的方法：
 优点：适合复杂插件
 
 1. 新建Java library名为buildSrc:  
-  ![新建library](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/gradle_plugin_01.PNG?raw=true)
-  ![项目结构](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/gradle_plugin_02.PNG?raw=true)
+  ![新建library](/assets/images/gradle_plugin_01.PNG)
+  ![项目结构](/assets/images/gradle_plugin_02.PNG)
 
 2. 修改buildSrc目录下的build.gradle，将Java模块改为groovy模块:
   ``` Groovy
@@ -81,7 +79,7 @@ Gradle插件有三种编写，并应用的方法：
   ```
 
 3. 删除Java目录，新建groovy目录，用于添加groovy文件:  
-  ![新建grooy目录](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/gradle_plugin_03.PNG?raw=true)
+  ![新建grooy目录](/assets/images/gradle_plugin_03.PNG)
 
 4. 添加Plugin文件，后缀为.groovy
   ``` Groovy

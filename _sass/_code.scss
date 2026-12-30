@@ -1,58 +1,137 @@
-// Code
-//
-// Inline and block-level code snippets. Includes tweaks to syntax highlighted
-// snippets from Pygments/Rouge and Gist embeds.
+// Inline code and code blocks
 
 code,
 pre {
-  font-family: var(--code-font);
+  font-family: var(--font-mono);
 }
 
-code {
-  font-size: 85%;
+:not(pre) > code {
+  padding: 0.16em 0.42em;
+  font-size: 0.875em;
+  border-radius: 5px;
+  background: var(--bg-code-inline);
+  color: var(--heading);
+  border: 1px solid var(--border);
+  word-break: break-word;
 }
 
 pre {
-  display: block;
-  margin-top: 0;
-  margin-bottom: var(--spacer-3);
-  overflow: auto;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  -webkit-overflow-scrolling: touch;
+
+  code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
+.code-block-wrapper {
+  margin: 1.5rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-code);
+  overflow: hidden;
+
+  .highlighter-rouge,
+  .highlight {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.9rem;
+  background: var(--bg-code-header);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.code-lang {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+
+  &:hover {
+    color: var(--heading);
+    border-color: var(--border-strong);
+  }
+
+  &.is-copied {
+    color: #16a34a;
+    border-color: rgba(22, 163, 74, 0.4);
+  }
+}
+
+.highlighter-rouge {
+  margin: 1.5rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-code);
+  overflow: hidden;
 }
 
 .highlight {
-  padding: var(--spacer);
-  margin-bottom: var(--spacer);
-  background-color: var(--code-bg);
-  border-radius: var(--border-radius);
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: var(--bg-code);
+  overflow-x: auto;
 
   pre {
-    margin-bottom: 0;
+    margin: 0;
+    background: transparent;
   }
 
-  // Triple backticks (code fencing) doubles the .highlight elements
   .highlight {
     padding: 0;
+    border: 0;
   }
 }
 
 .rouge-table {
-  margin-bottom: 0;
-  font-size: 100%;
+  width: 100%;
+  margin: 0;
+  border: 0;
 
-  &,
-  td,
-  th {
+  td, th {
     border: 0;
+    padding: 0;
   }
 
   .gutter {
-    vertical-align: top;
+    padding-right: 1rem;
+    color: var(--text-subtle);
     user-select: none;
-    opacity: .25;
+    text-align: right;
+    vertical-align: top;
   }
 }
 
-// Gist via GitHub Pages
 .gist .markdown-body {
   padding: 15px !important;
 }

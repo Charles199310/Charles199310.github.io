@@ -1,129 +1,204 @@
-// Typography
-//
-// Headings, body text, lists, and other misc typographic elements.
+// Prose typography for articles and pages
 
-h1, h2, h3, h4, h5, h6 {
-  margin-bottom: .5rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.04em;
-  color: var(--heading-color);
-}
+.prose {
+  font-size: 1.03125rem; // 16.5px
+  line-height: 1.85;
+  color: var(--text);
+  word-break: break-word;
 
-h1 {
-  font-size: 2rem;
-}
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--heading);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    scroll-margin-top: 84px;
+    position: relative;
+  }
 
-h2 {
-  margin-top: 2rem;
-  font-size: 1.5rem;
-}
+  h2 {
+    margin: 2.4rem 0 1rem;
+    padding-bottom: 0.45rem;
+    font-size: 1.45rem;
+    border-bottom: 1px solid var(--border);
+  }
 
-h3 {
-  margin-top: 1.5rem;
-  font-size: 1.17rem;
-}
+  h3 {
+    margin: 1.85rem 0 0.75rem;
+    font-size: 1.2rem;
+  }
 
-h4 {
-  margin-top: 1rem;
-  font-size: 1.12rem;
-}
+  h4 {
+    margin: 1.4rem 0 0.6rem;
+    font-size: 1.05rem;
+  }
 
-h5 {
-  margin-top: 1rem;
-  font-size: .83rem;
-}
+  h5, h6 {
+    margin: 1.2rem 0 0.5rem;
+    font-size: 0.95rem;
+  }
 
-h6 {
-  margin-top: 1rem;
-  font-size: .75rem;
-}
+  .heading-anchor {
+    margin-left: 0.4rem;
+    color: var(--text-subtle);
+    font-weight: 400;
+    font-size: 0.85em;
+    opacity: 0;
+    transition: opacity var(--transition), color var(--transition);
 
-p {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  -webkit-hyphens: auto;
-      -ms-hyphens: auto;
-          hyphens: auto;
-}
+    &:hover {
+      color: var(--accent);
+    }
+  }
 
-ul, ol, dl {
-  margin-top: 0;
-  margin-bottom: 1rem;
-}
+  h2:hover .heading-anchor,
+  h3:hover .heading-anchor,
+  h4:hover .heading-anchor,
+  .heading-anchor:focus {
+    opacity: 1;
+  }
 
-dt {
-  font-weight: bold;
-}
+  p {
+    margin: 0 0 1.2rem;
+  }
 
-dd {
-  margin-bottom: .5rem;
-}
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft-strong);
+    text-underline-offset: 3px;
 
-hr {
-  position: relative;
-  margin: var(--spacer-2) 0;
-  border: 0;
-  border-top: 1px solid var(--border-color);
-}
+    &:hover {
+      text-decoration-color: var(--accent);
+    }
+  }
 
-abbr {
-  font-size: 85%;
-  font-weight: bold;
-  color: var(--gray-600);
-  text-transform: uppercase;
+  strong {
+    color: var(--heading);
+    font-weight: 600;
+  }
 
-  &[title] {
+  ul, ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+
+    > ul,
+    > ol {
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  blockquote {
+    margin: 1.4rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    background: var(--bg-subtle);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-muted);
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  hr {
+    margin: 2.2rem 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  img {
+    margin: 1.5rem auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  .about-qrcode {
+    max-width: 240px;
+    margin-left: 0;
+    cursor: default;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  th, td {
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    background: var(--bg-subtle);
+    color: var(--heading);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: var(--bg-subtle);
+  }
+
+  mark {
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+    background: var(--mark-bg);
+    color: var(--mark-color);
+  }
+
+  abbr[title] {
     cursor: help;
-    border-bottom: 1px dotted var(--border-color);
+    border-bottom: 1px dotted var(--border-strong);
+    text-decoration: none;
+  }
+
+  .footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--text-muted);
   }
 }
 
-blockquote {
-  padding: .5rem 1rem;
-  margin: .8rem 0;
-  color: var(--gray-500);
-  border-left: .25rem solid var(--border-color);
+@media (max-width: $bp-sm) {
+  .prose {
+    font-size: 0.98rem;
+    line-height: 1.8;
 
-  p:last-child {
-    margin-bottom: 0;
+    h2 {
+      font-size: 1.3rem;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+    }
   }
-
-  @media (min-width: $sm-width) {
-    padding-right: 5rem;
-    padding-left: 1.25rem;
-  }
-}
-
-figure {
-  margin: 0;
-}
-
-
-// Markdown footnotes
-//
-// See the example content post for an example.
-
-// Footnote number within body text
-a[href^="#fn:"],
-// Back to footnote link
-a[href^="#fnref:"] {
-  display: inline-block;
-  margin-left: .1rem;
-  font-weight: bold;
-}
-
-// List of footnotes
-.footnotes {
-  margin-top: 2rem;
-  font-size: 85%;
-}
-
-// Custom type
-//
-// Extend paragraphs with `.lead` for larger introductory text.
-
-.lead {
-  font-size: 1.25rem;
-  font-weight: 300;
 }

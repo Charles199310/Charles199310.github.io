@@ -1,12 +1,11 @@
 ---
-# layout: post
+layout: post
 title: Android 帧率优化那些事
-date: 2025-02-23 24:58 +0800
-last_modified_at: 2025-03-02 24:58 +0800
+date: 2025-02-23 23:58 +0800
+last_modified_at: 2025-03-02 23:58 +0800
 tags: [性能, 帧率]
 toc: true
 ---
-# Android 帧率优化那些事
 帧率，即FPS（每秒帧数），在Android中通常希望维持在60fps，这意味着每帧大约有16毫秒的处理时间。如果超过这个时间，就会导致掉帧，用户会觉得卡顿。所以维护帧率的关键在于确保每帧的处理时间不超过16ms。
 ## FrameMetricsListener
 `FrameMetricsListener` 是 Android 提供的一个用于监控应用帧率性能的工具，它可以帮助开发者精确测量每一帧的渲染时间，从而定位性能瓶颈。以下是示例代码，

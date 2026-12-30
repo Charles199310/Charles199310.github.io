@@ -2,12 +2,10 @@
 layout: post
 title: Java多线程四
 date: 2020-04-06 14:59 +0800
-last_modified_at: 2025-1-1 21:07 +0800
+last_modified_at: 2025-01-01 21:07 +0800
 tags: [Java多线程, volatile]
 toc: true
 ---
-# Java多线程四
-
 ## volatile
 ### volatile在Java语言规范中定义
 Java编程语言允许线程访问共享变量，为确保共享变量能被准确和一致地更新，线程应该确保通过排它锁单独获得这个变量。
@@ -28,7 +26,7 @@ __写缺失__ 一个有效的缓存行被写入到不存在的内存区域。
   对任意单个volatile变量的读/写具有原子性，但类似于volatile++这种负荷操作不具有原则性。
 3. 有序性
   volatile字段有以下重排序规则
-  ![volatile重排序规则表](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/mutitread_01.jpg?raw=true)
+  ![volatile重排序规则表](/assets/images/mutitread_01.jpg)
   为了实现以上效果，有以下保守策略的JMM内存屏障插入策略。
     * 在每个volatile写操作的前面插入一个StoreStore屏障。
     * 在每个volatile写操作的后面插入一个StoreLoad屏障。

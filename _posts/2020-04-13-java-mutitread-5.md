@@ -2,12 +2,10 @@
 layout: post
 title: Java多线程五
 date: 2020-04-13 21:56 +0800
-last_modified_at: 2025-1-1 21:10 +0800
+last_modified_at: 2025-01-01 21:10 +0800
 tags: [Java多线程, synchronized]
 toc: true
 ---
-# Java多线程五
-
 ## synchronized
 ## synchronized的效果
 当一个线程访问同步代码块的时候，会满足一下条件：
@@ -24,7 +22,7 @@ toc: true
 
 ## synchronized实现原理
 synchronized用的锁是存在Java对象头里的。对于成员方法，这个对象是当前的对象；对于静态方法，这个方法是类对象；对于同步代码块，这个对象实在代码中声明的对象；
-![Java对象头](https://github.com/Charles199310/Charles199310.github.io/blob/main/assets/images/mutithread_02.png?raw=true)
+![Java对象头](/assets/images/mutithread_02.png)
 当有线程访问同步代码或退出时，会去查看并改变锁对象的Java头。即JVM中的monitorenter和monitorexit指令。
 
 ## 优化

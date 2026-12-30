@@ -2,12 +2,10 @@
 layout: post
 title: Java多线程六
 date: 2020-04-24 22:21 +0800
-last_modified_at: 2025-1-1 21:14 +0800
+last_modified_at: 2025-01-01 21:14 +0800
 tags: [Java多线程, CAS]
 toc: true
 ---
-# Java多线程六
-
 ## CAS
 CAS（Compare And Swap）是一种无锁原子操作。具体是对比内存中的值与当前线程中我们预期的值，如果一致，则进行下一步赋值，即swap；如果不一致，则采取其他策略。  
 CAS主要使用Unsafe这个类实现。在Java 9以后VarHandler也可以实现类似功能。这两个类都通过native的方法实现了CAS的方法。  
